@@ -1,0 +1,3 @@
+# Block direct access to JSON files and internal data
+Order Deny,Allow
+Deny from all

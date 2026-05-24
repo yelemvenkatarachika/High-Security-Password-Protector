@@ -1,0 +1,14 @@
+# Disable script execution inside uploads directory
+Options -ExecCGI
+AddHandler cgi-script .php .pl .py .jsp .asp .htm .shtml .sh .cgi
+Options -Indexes
+
+<FilesMatch "(?i)\.(php|php3|php4|php5|php7|phtml|pl|py|jsp|asp|htm|shtml|sh|cgi)$">
+    Require all denied
+    Deny from all
+</FilesMatch>
+
+# Allow only these specific file types
+<FilesMatch "(?i)\.(jpg|jpeg|png|mp4|mp3|pdf)$">
+    Require all granted
+</FilesMatch>
